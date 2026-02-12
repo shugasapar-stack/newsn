@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>News Homepage</title>
+
+<style>
+.mobileMenu{display:none;}
+body{background:#fff;padding:40px;color:gray;font-family:Arial;}
+nav{display:flex;justify-content:space-between;align-items:center;}
+.menuBtn{display:none;cursor:pointer;}
+.navLinks{display:flex;gap:25px;font-size:19px;}
+.navLinks p:hover{color:hsl(35,77%,62%);}
+.mainSection{display:flex;margin-top:20px;gap:25px;}
+.desktopImg{width:950px;height:320px;}
+.mobileImg{display:none;}
+.heroRow{display:flex;justify-content:center;align-items:center;width:950px;height:210px;}
+.heroRow h1{width:50%;font-size:60px;color:black;}
+.heroText{width:50%;}
+.heroText p{font-size:21px;}
+button{border:none;background:hsl(5,85%,63%);color:black;font-weight:bold;font-size:18px;padding:6px 30px;}
+button:hover{background:black;color:white;}
+.sidebar{background:black;padding:5px 30px;}
+.sidebar h1{color:hsl(35,77%,62%);font-size:40px;}
+.newsItem{border-bottom:1px solid gray;}
+.newsItem h2{color:white;}
+.newsItem h2:hover{color:hsl(35,77%,62%);}
+.newsItem p{font-size:19px;}
+.articles{margin-top:30px;display:flex;width:1375px;gap:50px;}
+.articleCard{display:flex;gap:20px;width:458px;}
+.articleCard img{width:150px;height:190px;}
+.articleCard h1{color:hsl(5,85%,63%);font-size:30px;}
+.articleCard strong{color:black;font-size:19px;}
+.articleCard strong:hover{color:hsl(5,85%,63%);}
+.articleCard p{font-size:19px;}
+
+.mobileMenu.active{
+display:flex;
+flex-direction:column;
+align-items:end;
+padding:20px;
+background:#fff;
+width:250px;
+height:2000px;
+position:absolute;
+left:120px;
+}
+
+.mobileNav{
+display:flex;
+width:250px;
+height:400px;
+flex-direction:column;
+justify-content:center;
+align-items:start;
+}
+
+@media(max-width:430px){
+body{padding:10px;}
+.desktopImg{display:none;}
+.mobileImg{display:block;}
+.navLinks{display:none;}
+.menuBtn{display:block;}
+.mainSection{flex-direction:column;}
+.heroRow{flex-direction:column;height:auto;align-items:flex-start;}
+.heroText{margin-top:-30px;}
+.articles{flex-direction:column;}
+.articleCard{width:415px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="mobileMenu">
+<img class="closeBtn" src="assets/images/icon-menu-close.svg">
+<div class="mobileNav">
+<p>Home</p>
+<p>New</p>
+<p>Popular</p>
+<p>Trending</p>
+<p>Categories</p>
+</div>
+</div>
+
+<nav>
+<img src="assets/images/logo.svg">
+<img class="menuBtn" src="assets/images/icon-menu.svg">
+<div class="navLinks">
+<p>Home</p>
+<p>New</p>
+<p>Popular</p>
+<p>Trending</p>
+<p>Categories</p>
+</div>
+</nav>
+
+<div class="mainSection">
+
+<div>
+<img class="desktopImg" src="assets/images/image-web-3-desktop.jpg">
+<img class="mobileImg" src="assets/images/image-web-3-mobile.jpg">
+
+<div class="heroRow">
+<h1>The Bright <br> Future of <br> Web 3.0?</h1>
+
+<div class="heroText">
+<p>
+We dive into the next evolution of the web that
+claims to put the power of the platforms back
+into the hands of the people.
+But is it really fulfilling its promise?
+</p>
+<button>READ MORE</button>
+</div>
+</div>
+</div>
+
+<div class="sidebar">
+
+<h1>New</h1>
+
+<div class="newsItem">
+<h2>Hydrogen VS Electric Cars</h2>
+<p>Will hydrogen-fueled cars ever catch up to EVs?</p>
+</div>
+
+<div class="newsItem">
+<h2>The Downsides of AI Artistry</h2>
+<p>What are the possible adverse effects?</p>
+</div>
+
+<div class="newsItem" style="border-bottom:none;">
+<h2>Is VC Funding Drying Up?</h2>
+<p>Private funding by VC firms is down 50% YOY.</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="articles">
+
+<div class="articleCard">
+<img src="assets/images/image-retro-pcs.jpg">
+<div>
+<h1>01</h1>
+<strong>Reviving Retro PCs</strong>
+<p>What happens when old PCs are given modern upgrades?</p>
+</div>
+</div>
+
+<div class="articleCard">
+<img src="assets/images/image-top-laptops.jpg">
+<div>
+<h1>02</h1>
+<strong>Top 10 Laptops of 2022</strong>
+<p>Our best picks for various needs and budgets.</p>
+</div>
+</div>
+<div class="articleCard">
+<img src="assets/images/image-gaming-growth.jpg">
+<div>
+<h1>03</h1>
+<strong>The Growth of Gaming</strong>
+<p>How the pandemic has sparked fresh opportunities.</p>
+</div>
+</div>
+
+</div>
+
+<script>
+const menuBtn=document.querySelector(".menuBtn")
+const mobileMenu=document.querySelector(".mobileMenu")
+const closeBtn=document.querySelector(".closeBtn")
+
+menuBtn.onclick=()=>{mobileMenu.classList.add("active")}
+closeBtn.onclick=()=>{mobileMenu.classList.remove("active")}
+</script>
+
+</body>
+</html>
